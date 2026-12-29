@@ -7,11 +7,15 @@ runson: ${matrix.os}
 # env:
 #   LT_USERNAME: ${{.secrets.user}}
 #   LT_ACCESS_KEY: ${{.secrets.key}}
+runtime:
+  - language: node
+    version: "22"
+
 pre:
   - yarn add -D playwright@1.59.0
   - yarn playwright install chromium firefox webkit
 
-cacheKey: '{{ checksum "yarn.lock" }}'
+cacheKey: 'win-{{ checksum "package.json" }}'
 cacheDirectories:
   - node_modules
 testSuites:

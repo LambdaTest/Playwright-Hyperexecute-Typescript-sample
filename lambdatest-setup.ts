@@ -20,6 +20,7 @@ const capabilities = {
     network: true,
     video: true,
     console: true,
+    playwrightClientVersion: require("playwright/package.json").version,
     tunnel: false, // Add tunnel configuration if testing locally hosted webpage
     tunnelName: "", // Optional
     geoLocation: "", // country code can be fetched from https://www.lambdatest.com/capabilities-generator/

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "author": "LambdaTest",
   "engines": {
-    "node": ">=12.0.0"
+    "node": ">=18"
   },
   "description": "Sample project to run playwright tests using playwright runner on LambdaTest platform",
   "scripts": {
@@ -12,8 +12,5 @@
   "devDependencies": {
     "@playwright/test": "1.59.0",
     "playwright": "1.59.0"
-  },
-  "dependencies": {
-    "node": "^18.9.0"
   }
 }
