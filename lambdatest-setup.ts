@@ -7,6 +7,9 @@ import * as base from "@playwright/test";
 import path from "path";
 import { chromium } from "playwright";
 
+// require, not import: the project has no tsconfig enabling resolveJsonModule
+const playwrightVersion: string = require("playwright/package.json").version;
+
 // LambdaTest capabilities
 const capabilities = {
   browserName: "Chrome", // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
@@ -20,7 +23,7 @@ const capabilities = {
     network: true,
     video: true,
     console: true,
-    playwrightClientVersion: require("playwright/package.json").version,
+    playwrightClientVersion: playwrightVersion,
     tunnel: false, // Add tunnel configuration if testing locally hosted webpage
     tunnelName: "", // Optional
     geoLocation: "", // country code can be fetched from https://www.lambdatest.com/capabilities-generator/
